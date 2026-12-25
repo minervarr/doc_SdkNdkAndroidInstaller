@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{What the Installer Is}
+
+To build Android applications you need the Android SDK (the platform libraries and tools) and, for C and C++
+code, the NDK. Installing them by hand means finding the right archives, checking them and setting environment
+variables. This project does that work.
+
+\section{What Gets Installed}
+By default the command-line program installs the pieces in Table~\ref{tab:parts} into the folder
+\texttt{\~{}/Android/Sdk}.
+
+\begin{apatable}{Components Installed by Default}{tab:parts}
+  \begin{tabular}{@{}lL{3.8in}@{}}\toprule \stubhead{Component} & Purpose \\ \midrule
+    Command-line tools & The \texttt{sdkmanager} and related tools, and the \texttt{android} command \\
+    Platform tools & \texttt{adb} and \texttt{fastboot}, to talk to a phone \\
+    Platform \texttt{android-36} & The Android 36 libraries (\texttt{android.jar}) \\
+    Build tools \texttt{36.0.0} & \texttt{aapt2}, \texttt{d8}, \texttt{apksigner} \\
+    NDK, latest stable & The C and C++ compilers and \texttt{ndk-build} \\ \bottomrule
+  \end{tabular}
+\end{apatable}
+
+\section{The Two Programs}
+\begin{description}
+  \item[\texttt{android\_sdk\_setup.py}] A terminal program that reads Google's repository manifest, downloads the
+    archives, verifies the SHA-1 checksum that Google publishes, unpacks them and writes an \texttt{env.sh} file with
+    the environment variables.
+  \item[\texttt{android\_sdk\_gui.py}] A GTK~4 and libadwaita window for choosing and installing more SDK packages,
+    such as other platforms or an emulator image. It runs Google's \texttt{android} command-line tool
+    \parencite{androidcli} and never calls the deprecated \texttt{sdkmanager --licenses}.
+\end{description}

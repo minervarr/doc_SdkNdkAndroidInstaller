@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installing and Using the Tools}
+
+\section{Installing the Program}
+On Arch Linux, open the package \texttt{android-sdk-installer-1.0.0-1-any.pkg.tar.zst} with your software
+installer. It brings in Python, GTK~4 and libadwaita. Afterwards the entry Android SDK Installer appears in the
+application menu, and the commands \texttt{android-sdk-setup} and \texttt{android-sdk-gui} exist in a terminal.
+
+\section{Step 1: Download the SDK and NDK}
+The first installation is done by \texttt{android-sdk-setup}. Open a terminal, type the command and press Enter. It
+shows what it will install and its size, then downloads, checks and unpacks each part, with a progress line. It
+needs no administrator password, because everything goes into your own home folder. When it ends it prints the
+line to add to \texttt{\~{}/.bashrc} so that your terminal finds the tools:
+\begin{quote}
+\texttt{echo 'source \~{}/Android/Sdk/env.sh' >> \~{}/.bashrc}
+\end{quote}
+To see what would happen without downloading anything, run \texttt{android-sdk-setup --dry-run}.
+
+\section{Step 2: Add More With the Window}
+Open Android SDK Installer from the menu. The window has three pages: Essentials, Recommended and All packages. Tick
+what you want and press \emph{Install selected}. The first time, the window asks you to accept the Android SDK
+license terms by ticking a box; it then records your answer in the SDK folder. The window also offers an emulator
+image chooser, a details window with the shell exports, and a log you can show with the Log button.
+
+If the window says that the command-line tools are missing, run Step 1 first.
+
+\section{Java}
+The programs \texttt{sdkmanager}, \texttt{avdmanager}, \texttt{d8} and \texttt{apksigner} need Java. The setup program
+checks for it and tells you at the end. Java 17 or later is required and Java 21 is recommended; the package
+suggests \texttt{jdk21-openjdk}. \texttt{adb}, \texttt{aapt2}, the compilers and \texttt{ndk-build} do not need it.

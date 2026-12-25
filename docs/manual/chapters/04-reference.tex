@@ -1,0 +1,37 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reference}
+
+\section{android-sdk-setup}
+Table~\ref{tab:setup} lists the options of \texttt{android\_sdk\_setup.py}.
+
+\begin{apatable}{Options of the Setup Program}{tab:setup}
+  \begin{tabular}{@{}lL{3.6in}@{}}\toprule \stubhead{Option} & Meaning \\ \midrule
+    \texttt{--home DIR} & SDK folder; default \texttt{\$ANDROID\_HOME} or \texttt{\~{}/Android/Sdk} \\
+    \texttt{--api N} & Platform \texttt{android-N} instead of the default \texttt{android-36} \\
+    \texttt{--platform ID} & Platform by full name \\
+    \texttt{--build-tools V} & Build-tools version, or \texttt{none}; default 36.0.0 \\
+    \texttt{--ndk V} & NDK version, \texttt{rNN}, \texttt{latest} or \texttt{none}; default \texttt{latest} \\
+    \texttt{--tools V} & Command-line tools version or \texttt{none}; default \texttt{latest} \\
+    \texttt{--no-platform-tools} & Skip \texttt{adb} and \texttt{fastboot} \\
+    \texttt{--list} & Show available versions and exit \\
+    \texttt{--force} & Download and unpack again \\
+    \texttt{--dry-run} & Show the plan and the download addresses only \\
+    \texttt{--refresh} & Ignore the cached manifest \\ \bottomrule
+  \end{tabular}
+\end{apatable}
+The exit code is 0 on success and 1 when a download or an unpack fails.
+
+\section{android-sdk-gui}
+Table~\ref{tab:gui} lists the options of \texttt{android\_sdk\_gui.py}.
+
+\begin{apatable}{Options of the Graphical Program}{tab:gui}
+  \begin{tabular}{@{}lL{3.6in}@{}}\toprule \stubhead{Option} & Meaning \\ \midrule
+    \texttt{--sdk PATH} & SDK root \\
+    \texttt{--cli PATH} & Path of the \texttt{android} executable; the variable \texttt{ANDROID\_CLI} also works \\
+    \texttt{--self-test} & Run the parser checks without a window \\
+    \texttt{--smoke-test} & Open the window, read the catalog, print the counts and quit \\ \bottomrule
+  \end{tabular}
+\end{apatable}
+Without options the window looks for the SDK in \texttt{\$ANDROID\_HOME}, \texttt{\$ANDROID\_SDK\_ROOT},
+\texttt{\~{}/Android/Sdk} and a few other usual places, and for the \texttt{android} tool on the \texttt{PATH} and inside
+the SDK.

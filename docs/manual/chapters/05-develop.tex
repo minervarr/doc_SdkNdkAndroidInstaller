@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}
+
+\section{Running From Source}
+There is no build step. Run \texttt{python3 android\_sdk\_setup.py} or \texttt{python3 android\_sdk\_gui.py}. The window
+needs Python, PyGObject, GTK~4 and libadwaita; the setup program needs only Python.
+
+\section{Tests}
+The project has no test suite apart from the built-in parser check. Run
+\begin{quote}
+\texttt{python3 android\_sdk\_gui.py --self-test}
+\end{quote}
+which needs no window and no network. On 2026-12-19 it reported twelve packages, two stable platforms and three stable
+build-tools. The setup program can be checked without downloading anything by using \texttt{--dry-run} (this does read
+the manifest from Google).
+
+\section{Arch Package}
+The folder \texttt{packaging/arch} holds a \texttt{PKGBUILD}. Run \texttt{makepkg -f} there to build
+\texttt{android-sdk-installer-1.0.0-1-any.pkg.tar.zst} from the local source tree. It installs both programs in
+\texttt{/usr/lib/android-sdk-installer}, the commands in \texttt{/usr/bin} and a menu entry.

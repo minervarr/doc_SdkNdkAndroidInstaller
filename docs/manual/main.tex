@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Android SDK Installer Manual}
+\author{The sdkNdkAndroidInstaller Project}
+\affiliation{Android SDK Installer, a setup tool for the Android SDK and NDK on Linux}
+\documenttype{User and Developer Manual}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The Android SDK Installer is a pair of Python programs that put the Android SDK and the Native Development Kit (NDK) on a Linux computer without the Arch User Repository, without the older sdkmanager program and, for the command-line tool, without Java. One program works in the terminal and downloads from Google's own repository. The other is a graphical window that wraps Google's android command-line tool. This manual explains what is installed, how a person who is not a programmer runs the tools, how the code is organized, the options, and how to test and package it.
+\end{abstract}
+\tableofcontents
+\listoftables
+
+\include{chapters/01-overview}
+\include{chapters/02-use}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-develop}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

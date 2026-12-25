@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}
+
+The project is two independent Python files that use only the standard library, plus PyGObject for the window.
+
+\section{The Setup Program}
+\begin{description}
+  \item[Manifest] \texttt{fetch\_manifest} downloads \texttt{repository2-3.xml} from Google, caches it for 24 hours,
+    and \texttt{load\_archives} keeps the Linux packages that match the processor (x86-64 or aarch64).
+  \item[Resolution] \texttt{resolve} picks a package for a requested version, skipping alpha, beta, release-candidate
+    and canary versions unless asked.
+  \item[Download] \texttt{download} fetches with progress, resumes through a \texttt{.part} file, and checks the SHA-1
+    of the archive before use.
+  \item[Install] \texttt{install} unpacks into the SDK folder. \texttt{is\_installed} looks for a marker file such as
+    \texttt{platform-tools/adb}, so a second run skips finished parts.
+  \item[Environment] \texttt{write\_env} writes \texttt{env.sh} with \texttt{ANDROID\_HOME}, \texttt{ANDROID\_SDK\_ROOT},
+    \texttt{ANDROID\_NDK\_HOME}, \texttt{ANDROID\_NDK\_ROOT} and the \texttt{PATH}. A smoke test runs the installed tools.
+\end{description}
+
+\section{The Window}
+The window never reimplements the repository client. Every action runs
+\texttt{android --sdk <PATH> sdk ...} with the SDK root given explicitly, so a stale \texttt{ANDROID\_HOME} is never
+used. Output is parsed by \texttt{parse\_list\_output} into \texttt{Package} records. The command exits with status 0 even
+for ``package not found'', so errors are also read from the text of the output. Commands run in their own process
+group, so Cancel stops them completely. The chosen SDK and tool paths are remembered in
+\texttt{\~{}/.config/android-sdk-gui/config.json}.
