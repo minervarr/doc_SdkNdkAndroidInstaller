@@ -1,5 +1,10 @@
 # doc_AndroidSdkInstaller: documentation repository
 
+REFACTOR 2026-12-26 (Minervarr philosophy): src_AndroidSdkInstaller now holds ONLY the UI-free core android_sdk_core.py
+(manifest, resolve, download, verify, extract, env.sh, JDK detection) plus LICENSE and ESSENCE.tex. The CLI
+(android_sdk_setup.py) and the GTK window (android_sdk_gui.py) moved to test_AndroidSdkInstaller/tools/; the PKGBUILD stays in
+test_AndroidSdkInstaller/packaging/arch (it stages core + tools). The path map below is the pre-refactor one.
+
 SPLIT LAYOUT. The original single repository (sdkNdkAndroidInstaller; GitHub remote sdkNdkAnddHlpr) was split into three
 independent sibling repositories without history. Old path -> new location:
 
